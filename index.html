@@ -26,9 +26,7 @@
 <link rel="stylesheet" href="assets/css/portfolio.css">
 <link rel="stylesheet" href="assets/css/portfolio-components.css">
 <link rel="stylesheet" href="assets/css/edge-project.css">
-<link rel="stylesheet" href="assets/css/twin-project.css">
 <script src="assets/js/edge-project.js" defer></script>
-<script src="assets/js/twin-project.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -285,154 +283,61 @@
         </div>
       </article>
 
-      <article class="project-entry" id="llm-twin" aria-labelledby="twin-title">
-        <h3 id="twin-title">LLM Twin</h3>
-        <div class="project-content">
-          <p>LLM Twin is a personalized writing assistant for drafting LinkedIn posts from a brief. The handbook's prototype learns an author's style from their published work and retrieves relevant material as it drafts. The proposed workflow lets an author bring a topic or a new reference, such as a paper, and review the resulting draft before publishing.</p>
-          <p><strong>Research question.</strong> Can a smaller, fine-tuned model write in an author's voice while staying accurate on topics that call for fresh evidence? The handbook tests style and factual accuracy separately. The system also retrieves relevant material at draft time, so new source material can inform a draft without waiting for a new model checkpoint.</p>
-          <details class="project-details twin-demo" id="twin-demo" open>
-            <summary>Interactive writing pipeline</summary>
-            <div class="project-detail-body">
-              <div class="twin-lab">
-                <div class="twin-toolbar">
-                  <label for="twin-brief">Writing brief
-                    <select id="twin-brief" disabled>
-                      <option value="edge">Explain offline AI</option>
-                      <option value="eval">Explain regression testing</option>
-                    </select>
-                  </label>
-                  <div class="twin-actions" role="group" aria-label="Playback controls">
-                    <button class="twin-run" type="button" id="twin-run" disabled>Run walkthrough</button>
-                    <button type="button" id="twin-next" disabled>Next step</button>
-                  </div>
-                </div>
-                <div class="twin-workspace">
-                  <div class="twin-map" role="group" aria-label="Pipeline stages">
-                    <button class="twin-node" type="button" data-twin-stage="0" aria-pressed="true" aria-controls="twin-artifact" disabled><span>Collect</span><small>MongoDB</small></button>
-                    <button class="twin-node" type="button" data-twin-stage="1" aria-pressed="false" aria-controls="twin-artifact" disabled><span>Prepare</span><small>Qdrant</small></button>
-                    <button class="twin-node" type="button" data-twin-stage="2" aria-pressed="false" aria-controls="twin-artifact" disabled><span>Train</span><small>SFT + DPO</small></button>
-                    <button class="twin-node" type="button" data-twin-stage="3" aria-pressed="false" aria-controls="twin-artifact" disabled><span>Evaluate</span><small>Style / accuracy</small></button>
-                    <button class="twin-node" type="button" data-twin-stage="4" aria-pressed="false" aria-controls="twin-artifact" disabled><span>Draft</span><small>RAG + TwinLlama</small></button>
-                    <button class="twin-node" type="button" data-twin-stage="5" aria-pressed="false" aria-controls="twin-artifact" disabled><span>Monitor</span><small>Opik</small></button>
-                  </div>
-                  <div class="twin-artifact" id="twin-artifact" aria-live="polite" aria-atomic="true">
-                    <p class="twin-artifact-label" id="twin-artifact-label">Example corpus</p>
-                    <h4 id="twin-artifact-title">Start with the author's writing</h4>
-                    <p id="twin-artifact-copy">Collect and categorize the author's articles, posts, and code in MongoDB.</p>
-                    <div id="twin-artifact-body"></div>
-                  </div>
-                </div>
-                <p class="twin-demo-note">Browser walkthrough with sample briefs and prewritten drafts. Evaluation scores come from the handbook.</p>
-              </div>
-            </div>
-          </details>
-          <details class="project-details twin-method">
-            <summary>Handbook implementation and evaluation</summary>
-            <div class="project-detail-body">
-              <ul>
-                <li><strong>Collect and prepare the corpus (Ch. 3–4).</strong> Crawl author-supplied LinkedIn, Medium, Substack, and GitHub links into MongoDB as posts, articles, or code. A batch job applies type-specific cleaning and keeps two snapshots in Qdrant, with cleaned text for building training datasets and chunked embeddings for retrieval.</li>
-                <li><strong>Train and align TwinLlama (Ch. 5–6).</strong> Turn writing samples into instruction and response examples and fine-tune Llama 3.1 8B with Unsloth and TRL using LoRA or QLoRA. Use preferred and rejected response pairs for Direct Preference Optimization (DPO), track experiments with Comet ML, and publish the supervised and DPO checkpoints via Hugging Face.</li>
-                <li><strong>Evaluate the writing (Ch. 7–8).</strong> The authors used vLLM to generate answers for 334 held-out prompts and GPT-4o-mini to judge style and accuracy against Llama 3.1 8B Instruct. DPO led on style (2.12 vs. 1.86), while the baseline led on accuracy (2.62 vs. 2.46). The separate inference chapter explains trade-offs in memory, latency, and throughput through techniques including KV caching, continuous batching, and quantization.</li>
-                <li><strong>Retrieve evidence and serve drafts (Ch. 9–10).</strong> Expand the query, derive metadata filters, search Qdrant, and rerank the retrieved chunks with a cross-encoder. A FastAPI service assembles the prompt and calls the fine-tuned model on an AWS SageMaker endpoint.</li>
-                <li><strong>Operate the pipeline (Ch. 11).</strong> ZenML chains the collection, feature, dataset, training, and deployment steps with versioned artifacts. GitHub Actions handles CI/CD, the documented training workflow starts manually, and Opik traces prompts, retrieved context, model output, token counts, and timing.</li>
-              </ul>
-            </div>
-          </details>
-          <p class="project-links"><a href="https://github.com/PacktPublishing/LLM-Engineers-Handbook">Handbook reference implementation by Paul Iusztin and Maxime Labonne</a> <a href="https://huggingface.co/mlabonne/TwinLlama-3.1-8B-DPO">Published DPO model</a></p>
-        </div>
-      </article>
-
       <article class="project-entry" id="llm-compression" aria-labelledby="edge-title">
-        <h3 id="edge-title">Compressing LLaMA-2 for offline AI access</h3>
+        <h3 id="edge-title">LLaMA-2 compression for offline AI</h3>
         <div class="project-content">
-          <p>Cloud-based AI assumes a reliable internet connection. That requirement can deepen the digital divide in Pakistan and other parts of the Global South, where many communities have limited or unreliable access. In Pakistan, 57.3% of the population used the internet in 2024. <a href="https://data.worldbank.org/indicator/IT.NET.USER.ZS?locations=PK">ITU internet use data for Pakistan</a></p>
-          <p><strong>Research question.</strong> How far can we compress a language model so it runs locally on affordable edge devices, and what do we give up in speed and model quality? We combined structured pruning, LoRA fine-tuning, and quantization, then adapted llama.cpp to support layers of different sizes. We compared model size, peak memory, CPU throughput, and WikiText-2 perplexity against the FP16 baseline.</p>
-          <p><strong>Findings.</strong> The 4-bit model cut storage from 25.10 GB to 3.41 GB and peak memory from 14.99 GB to 3.75 GB. CPU throughput fell from 36.8 to 31.9 tokens per second, and perplexity rose from 7.18 to 8.52. These CPU benchmarks identify a configuration worth testing on low-cost devices, where local inference could make AI tools available to underserved communities even when connectivity drops. Whether compressed models can support the tasks and languages those communities need remains an open research question.</p>
+          <p>What would it take to run a language model on affordable hardware when the internet drops? We compressed LLaMA-2 7B to explore how communities with unreliable connectivity in Pakistan and the Global South could use AI offline.</p>
           <p class="project-links"><a href="assets/reports/llm-compression-report.pdf">Technical report</a> <a href="https://github.com/shawalkhan1/AI-624-LLM-Compression-Project" target="_blank" rel="noopener">Source code</a> <span>Best Project Award</span></p>
-          <details class="project-details edge-demo" open>
-            <summary>CPU benchmark explorer</summary>
+
+          <figure class="edge-comparison" aria-labelledby="edge-results-title">
+            <div class="edge-comparison-head">
+              <h4 id="edge-results-title">How much smaller?</h4>
+              <label class="edge-picker" hidden>Compare FP16 with
+                <select id="edge-config" aria-controls="edge-results">
+                  <option value="1">Pruned (30%)</option>
+                  <option value="2">Q8_0 (8-bit)</option>
+                  <option value="3" selected>Q4_K_M (4-bit)</option>
+                  <option value="4">Q2_K (2-bit)</option>
+                </select>
+              </label>
+            </div>
+            <div id="edge-results" aria-live="polite" aria-atomic="true">
+              <div class="edge-size-row">
+                <span>FP16</span>
+                <span class="edge-size-track" aria-hidden="true"><span class="edge-size-fill edge-size-baseline"></span></span>
+                <strong id="edge-base-size">25.10 GB</strong>
+              </div>
+              <div class="edge-size-row">
+                <span id="edge-selected-name">Q4_K_M</span>
+                <span class="edge-size-track" aria-hidden="true"><span class="edge-size-fill" id="edge-selected-bar"></span></span>
+                <strong id="edge-selected-size">3.41 GB</strong>
+              </div>
+              <p class="edge-takeaway" id="edge-takeaway">86% less storage than FP16.</p>
+              <dl class="edge-metrics">
+                <div><dt>Peak memory</dt><dd id="edge-memory">14.99 &rarr; 3.75 GB</dd></div>
+                <div><dt>CPU throughput</dt><dd id="edge-speed">36.8 &rarr; 31.9 tok/s</dd></div>
+                <div><dt>WikiText-2 perplexity</dt><dd id="edge-ppl">7.18 &rarr; 8.52</dd></div>
+              </dl>
+            </div>
+          </figure>
+
+          <details class="project-details edge-benchmarks">
+            <summary>Methods &amp; full results</summary>
             <div class="project-detail-body">
-
-              <section class="edge-explorer" aria-labelledby="edge-results-title">
-                <h4 class="edge-results-title" id="edge-results-title">LLaMA-2-7B configurations</h4>
-                <div class="edge-configs edge-enhanced" role="group" aria-label="Choose a measured model configuration" hidden>
-                  <button type="button" data-config="0" aria-pressed="false">FP16 <span>baseline</span></button>
-                  <button type="button" data-config="1" aria-pressed="false">Pruned <span>30% target</span></button>
-                  <button type="button" data-config="2" aria-pressed="false">Q8_0</button>
-                  <button type="button" data-config="3" aria-pressed="true" class="is-active">Q4_K_M</button>
-                  <button type="button" data-config="4" aria-pressed="false">Q2_K</button>
-                </div>
-                <div class="edge-measures">
-                  <div class="edge-measure" data-metric="size">
-                    <div class="edge-measure-heading"><h5>Artifact size</h5><span>Lower is better</span></div>
-                    <p class="edge-reading"><strong data-value>3.41</strong> <span>GB</span></p>
-                    <p class="edge-delta" data-delta>86.4% smaller</p>
-                    <div class="edge-bar-row"><span>FP16</span><span class="edge-track"><i class="edge-bar edge-bar-base" style="width:100%"></i></span><span>25.10 GB</span></div>
-                    <div class="edge-bar-row"><span data-bar-name>Q4_K_M</span><span class="edge-track"><i class="edge-bar" data-bar style="width:13.59%"></i></span><span data-bar-value>3.41 GB</span></div>
-                  </div>
-                  <div class="edge-measure" data-metric="memory">
-                    <div class="edge-measure-heading"><h5>Peak memory</h5><span>Lower is better</span></div>
-                    <p class="edge-reading"><strong data-value>3.75</strong> <span>GB</span></p>
-                    <p class="edge-delta" data-delta>75.0% less memory</p>
-                    <div class="edge-bar-row"><span>FP16</span><span class="edge-track"><i class="edge-bar edge-bar-base" style="width:100%"></i></span><span>14.99 GB</span></div>
-                    <div class="edge-bar-row"><span data-bar-name>Q4_K_M</span><span class="edge-track"><i class="edge-bar" data-bar style="width:25.02%"></i></span><span data-bar-value>3.75 GB</span></div>
-                  </div>
-                  <div class="edge-measure" data-metric="speed">
-                    <div class="edge-measure-heading"><h5>CPU throughput</h5><span>Higher is better</span></div>
-                    <p class="edge-reading"><strong data-value>31.9</strong> <span>tok/s</span></p>
-                    <p class="edge-delta" data-delta>13.3% slower</p>
-                    <div class="edge-bar-row"><span>FP16</span><span class="edge-track"><i class="edge-bar edge-bar-base" style="width:80.17%"></i></span><span>36.8 tok/s</span></div>
-                    <div class="edge-bar-row"><span data-bar-name>Q4_K_M</span><span class="edge-track"><i class="edge-bar" data-bar style="width:69.50%"></i></span><span data-bar-value>31.9 tok/s</span></div>
-                  </div>
-                  <div class="edge-measure" data-metric="ppl">
-                    <div class="edge-measure-heading"><h5>WikiText-2 perplexity</h5><span>Lower is better</span></div>
-                    <p class="edge-reading"><strong data-value>8.52</strong> <span></span></p>
-                    <p class="edge-delta" data-delta>+1.34 perplexity</p>
-                    <div class="edge-bar-row"><span>FP16</span><span class="edge-track"><i class="edge-bar edge-bar-base" style="width:69.17%"></i></span><span>7.18</span></div>
-                    <div class="edge-bar-row"><span data-bar-name>Q4_K_M</span><span class="edge-track"><i class="edge-bar" data-bar style="width:82.08%"></i></span><span data-bar-value>8.52</span></div>
-                  </div>
-                </div>
-                <p class="edge-chart-note"><span class="edge-legend-base" aria-hidden="true"></span>FP16 baseline <span class="edge-legend-selected" aria-hidden="true"></span>Selected configuration <span>· Each metric uses its own scale.</span></p>
-                <div class="edge-verdict" aria-live="polite" aria-atomic="true"><strong id="edge-config-title">Q4_K_M</strong><p id="edge-config-note">A large reduction in storage and memory, with slower CPU inference and higher perplexity.</p></div>
-              </section>
-
-              <details class="edge-benchmarks">
-                <summary>How the compression pipeline works</summary>
-                <section class="edge-architecture" aria-labelledby="edge-flow-title">
-                  <div class="edge-section-heading"><h4 id="edge-flow-title">From weights to a working runtime</h4><span class="edge-enhanced" hidden>Select a stage</span></div>
-                  <div class="edge-flow-zones" aria-hidden="true"><span>Model preparation</span><span>CPU inference</span></div>
-                  <ol class="edge-flow" aria-label="Compression architecture">
-                    <li><button type="button" class="edge-stage" data-stage="0" aria-pressed="false" aria-controls="edge-stage-panel" disabled><span class="edge-stage-top"><span>01</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="5" height="5"/><rect x="11" y="3" width="5" height="5"/><rect x="3" y="11" width="5" height="5"/><path d="m12 12 8 8m0-8-8 8M20 3v5M3 20h5"/></svg></span><strong>Prune</strong><span class="edge-stage-sub">Reduce the model</span></button></li>
-                    <li><button type="button" class="edge-stage" data-stage="1" aria-pressed="false" aria-controls="edge-stage-panel" disabled><span class="edge-stage-top"><span>02</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h6v14H3zM15 8h6v8h-6zM10 12h4M12 10v4"/></svg></span><strong>Recover</strong><span class="edge-stage-sub">LoRA fine-tuning</span></button></li>
-                    <li><button type="button" class="edge-stage" data-stage="2" aria-pressed="false" aria-controls="edge-stage-panel" disabled><span class="edge-stage-top"><span>03</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 16V9m5 7V4m5 12V7m5 9v-4M3 16h18"/></svg></span><strong>Quantize</strong><span class="edge-stage-sub">Lower the precision</span></button></li>
-                    <li><button type="button" class="edge-stage is-active" data-stage="3" aria-pressed="true" aria-controls="edge-stage-panel" disabled><span class="edge-stage-top"><span>04</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4M18 9h4m-4 6h4"/></svg></span><strong>Run</strong><span class="edge-stage-sub">Resolve runtime shapes</span></button></li>
-                  </ol>
-                  <div class="edge-stage-panel" id="edge-stage-panel" aria-live="polite" aria-atomic="true">
-                    <div><p class="edge-panel-label" id="edge-stage-label">04 / Runtime integration</p><h5 id="edge-stage-title">Supporting layers with different shapes.</h5><p id="edge-stage-copy">I adapted llama.cpp to read per-layer dimensions from GGUF tensor shapes and pass them to the graph builder, supporting layers with different attention and feed-forward dimensions.</p></div>
-                    <div class="edge-shape-flow" aria-label="Selected stage data flow"><span id="edge-shape-input">GGUF tensor shapes</span><span aria-hidden="true">↓</span><strong id="edge-shape-transform">Per-layer dimensions</strong><span aria-hidden="true">↓</span><span id="edge-shape-output">Graph construction</span></div>
-                  </div>
-                  <p class="edge-architecture-note">Pipeline overview from the project report. Built on LLM-Pruner, SmoothQuant, and llama.cpp.</p>
-                </section>
-              </details>
-
-              <details class="edge-benchmarks">
-                <summary>Full results &amp; measurement notes</summary>
-                <div class="edge-table-wrap" role="region" aria-label="Compression benchmark table, horizontally scrollable on small screens" tabindex="0">
-                  <table class="edge-table">
-                    <caption>LLaMA-2-7B · Project report, Table 1. Lower perplexity, memory, and size are better; higher throughput is better.</caption>
-                    <thead><tr><th scope="col">Configuration</th><th scope="col">Perplexity<span>WikiText-2 ↓</span></th><th scope="col">Throughput<span>tok/s ↑</span></th><th scope="col">Peak memory<span>GB ↓</span></th><th scope="col">Artifact size<span>GB ↓</span></th></tr></thead>
-                    <tbody>
-                      <tr><th scope="row">Base FP16</th><td>7.18</td><td>36.8</td><td>14.99</td><td>25.10</td></tr>
-                      <tr><th scope="row">Pruned (30%)</th><td>7.92</td><td>45.9</td><td>12.09</td><td>20.21</td></tr>
-                      <tr><th scope="row">GGUF Q8_0</th><td>8.31</td><td>24.5</td><td>6.00</td><td>5.61</td></tr>
-                      <tr><th scope="row">GGUF Q4_K_M</th><td>8.52</td><td>31.9</td><td>3.75</td><td>3.41</td></tr>
-                      <tr><th scope="row">GGUF Q2_K</th><td>10.38</td><td>39.4</td><td>2.43</td><td>2.10</td></tr>
-                    </tbody>
-                  </table>
-                </div>
-                <p class="edge-note">Results are reproduced from the <a href="assets/reports/llm-compression-report.pdf#page=5">project report, Table 1</a>. The report describes CPU inference but does not specify the CPU model or full benchmark settings; these figures should not be read as Raspberry Pi-specific measurements. Q4_K_M trades lower throughput than the baseline for memory and storage savings.</p>
-                <p class="edge-note">Built on LLM-Pruner, SmoothQuant, and llama.cpp. The course award is separate from these reported configurations.</p>
-              </details>
+              <p>We combined structured pruning, LoRA fine-tuning, and quantization, then adapted llama.cpp to handle uneven layer dimensions. The report leaves the CPU model unspecified. Performance on low-cost devices and quality on local-language tasks remain open questions.</p>
+              <div class="edge-table-wrap" role="region" aria-label="Compression benchmark table, horizontally scrollable on small screens" tabindex="0">
+                <table class="edge-table">
+                  <caption>LLaMA-2-7B · Project report, Table 1. Lower perplexity, memory, and size are better; higher throughput is better.</caption>
+                  <thead><tr><th scope="col">Configuration</th><th scope="col">Perplexity<span>WikiText-2 ↓</span></th><th scope="col">Throughput<span>tok/s ↑</span></th><th scope="col">Peak memory<span>GB ↓</span></th><th scope="col">Artifact size<span>GB ↓</span></th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">Base FP16</th><td>7.18</td><td>36.8</td><td>14.99</td><td>25.10</td></tr>
+                    <tr><th scope="row">Pruned (30%)</th><td>7.92</td><td>45.9</td><td>12.09</td><td>20.21</td></tr>
+                    <tr><th scope="row">GGUF Q8_0</th><td>8.31</td><td>24.5</td><td>6.00</td><td>5.61</td></tr>
+                    <tr><th scope="row">GGUF Q4_K_M</th><td>8.52</td><td>31.9</td><td>3.75</td><td>3.41</td></tr>
+                    <tr><th scope="row">GGUF Q2_K</th><td>10.38</td><td>39.4</td><td>2.43</td><td>2.10</td></tr>
+                  </tbody>
+                </table>
+              </div>
             </div>
           </details>
         </div>
@@ -1972,7 +1877,7 @@
     {id:"fairness",tags:"fairness bias equity auditing rcr rcer triage roman urdu code-mixed demographic intersectional safety", text:"I audit the clinical fairness of frontier LLMs using perturbation benchmarks across Roman Urdu, code-mixed language, and intersectional demographics, and developed metrics like Reduced Care Rate, Reduced Care Error Rate, and Triage Threshold Shift."},
     {id:"edu",     tags:"education degree study masters ms ai lums comsats electrical engineering background", text:"I hold an M.S. in Artificial Intelligence from LUMS and a B.S. in Electrical Engineering from COMSATS University Islamabad."},
     {id:"teaching",tags:"teaching teach ta assistant course courses mathematics for ai big data analytics applied probability calculus II calculus 2 award best", text:"I have been a Teaching Assistant in the LUMS Department of Computer Science for Mathematics for AI, Big Data Analytics, Applied Probability, and Calculus II. I received the Best TA Award for Mathematics for AI."},
-    {id:"projects",tags:"projects portfolio compression offline edge devices connectivity pakistan global south llama twin synq campus simulation", text:"My featured projects include a LLaMA-2 compression study for offline AI access, an interactive LLM Twin walkthrough based on the handbook's personalized LinkedIn drafting pipeline, and SYNQ, a prototype with an interactive campus simulation. In the compression study, we measured how pruning and quantization affect storage, memory, CPU throughput, and language modeling quality to assess options for low-cost devices in communities with limited internet access."},
+    {id:"projects",tags:"projects portfolio compression offline edge devices connectivity pakistan global south llama synq campus simulation", text:"My featured projects are SYNQ, an interactive campus simulation, and a LLaMA-2 compression study for offline AI access. In the compression study, we measured how pruning and quantization affect storage, memory, CPU throughput, and language modeling quality to assess options for low-cost devices in communities with limited internet access."},
     {id:"stack",   tags:"skills stack tools languages python pytorch frameworks technologies use know", text:"My core stack is Python and PyTorch with the Hugging Face ecosystem, LangChain/LangGraph, Qdrant, ZenML, Docker, FastAPI, and AWS, plus SQL, MongoDB, and streaming tools for data."},
     {id:"synq",    tags:"synq founder campus simulation generative agents human behavior societies population social interactions joon sung park simile", text:"I founded SYNQ in July 2026. We built an interactive campus simulation where agents follow routines, talk to each other, and respond to events. Our research asks whether agent simulations can capture individual behavior and the social patterns that emerge in larger, more diverse populations, and how to validate those patterns against human observations."}
   ];
