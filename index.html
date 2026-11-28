@@ -138,7 +138,7 @@
         </div>
         <p class="entry-meta">LUMS Centre for Entrepreneurship</p>
         <ul>
-          <li>Building an interactive campus simulation to study how individual behavior shapes group dynamics, and how people can understand and control the AI agents that represent them.</li>
+          <li>Building a campus sandbox to test how AI agents respond to changing social situations, how their interactions shape group behavior, and how people can control agents that represent them.</li>
         </ul>
       </div>
       <div class="entry">
@@ -256,9 +256,12 @@
       <article class="project-entry" id="synq" aria-labelledby="synq-title">
         <h3 id="synq-title">SYNQ</h3>
         <div class="project-content">
-          <p>We’re building SYNQ as an interactive campus simulation where agents follow routines, meet in shared spaces, and respond to events. The campus gives us a starting point for a larger question: as we simulate more people from more varied backgrounds, can individual choices reproduce the patterns of cooperation, information sharing, and group formation we see in real communities?</p>
-          <p><strong>Representing people.</strong> When an agent represents someone who isn’t present, it can say or do things that person never did. We’re exploring how people could choose what an agent draws on, set limits on what it can do, and correct or withdraw a representation. We also want people who encounter the agent to understand what it is and where its behavior comes from.</p>
-          <p><strong>How we plan to study it.</strong> We want to use interviews and co-design sessions to understand what people would share and where they would draw the line. In task-based studies, we’d test whether people can identify a simulated action and use the controls to correct it. We’d also compare how people and agents respond to the same scenarios, checking whether larger simulations preserve variation within a group and differences across groups.</p>
+          <p>We’re building SYNQ as a sandbox for testing how AI agents behave around one another. In the campus demo, agents follow daily routines, meet in shared spaces, and respond to events you can trigger. The campus gives us a place to ask a bigger question: which patterns we see in small groups hold up as we simulate larger and more diverse populations?</p>
+          <ul>
+            <li><strong>Change the situation.</strong> We want to rerun scenarios with different groups or introduce an event midway through. For example, if only a few agents hear about an event, how far does the news travel, who misses it, and does that change when the agents meet unfamiliar peers?</li>
+            <li><strong>Check the simulation against human behavior.</strong> We plan to give people and agents comparable tasks and compare how they respond. We’re interested in how much behavior varies within groups, how it differs across groups, and whether patterns like cooperation or information sharing hold up as the population grows.</li>
+            <li><strong>Give people control over how agents represent them.</strong> An agent can say something the person it represents never said. We plan to use interviews and co-design sessions to learn what people would allow an agent to use or do, then test whether they can recognize, correct, or withdraw a representation in practice.</li>
+          </ul>
           <p class="project-links"><a href="https://shawalkhan418--synq-campus-web.modal.run/" target="_blank" rel="noopener">Live demo</a></p>
           <details class="project-details" id="synq-simulation" open>
             <summary>Campus simulation</summary>
@@ -287,8 +290,8 @@
       <article class="project-entry" id="llm-compression" aria-labelledby="edge-title">
         <h3 id="edge-title">LLaMA-2 compression for offline AI</h3>
         <div class="project-content">
-          <p>When a clinic guide depends on the cloud, losing internet access can put basic information like opening hours or where to check in out of reach. That makes reliable connectivity a condition for using the service. We studied whether a language model could run directly on affordable hardware, with communities in Pakistan and the wider Global South in mind.</p>
-          <p>We compressed LLaMA-2 7B using structured pruning, LoRA fine-tuning to recover quality after pruning, and quantization. We also adapted llama.cpp to run pruned layers with different dimensions. In our CPU benchmark, the 4-bit configuration reduced the model file from <strong>25.10 GB to 3.41 GB</strong> and peak memory from <strong>14.99 GB to 3.75 GB</strong>, with slower generation and higher WikiText-2 perplexity. The clinic demo illustrates what that smaller memory footprint could make possible. Testing on target devices and in local languages is the next research question.</p>
+          <p>In remote communities in Pakistan and across the Global South, reaching a clinician can be difficult, and reliable internet access can be scarce. Voice-first tools like Awaaz-e-Sehat can help people access maternal health information between visits. When those tools rely on the cloud, though, the same communities they aim to serve can lose access as soon as the connection drops.</p>
+          <p>That gap motivated our research question: could a compressed language model run entirely on an affordable edge device, such as a Raspberry Pi? We applied structured pruning, LoRA fine-tuning, and quantization to LLaMA-2 7B, then adapted llama.cpp to handle pruned layers with unequal dimensions. In our CPU benchmark, the 4-bit model reduced storage from <strong>25.10 GB to 3.41 GB</strong> and peak memory from <strong>14.99 GB to 3.75 GB</strong>, with lower throughput and higher WikiText-2 perplexity. The clinic guide below illustrates the use case. Testing on Raspberry Pi hardware and evaluating local-language health information are open research questions.</p>
           <p class="project-links"><a href="assets/reports/llm-compression-report.pdf">Technical report</a> <a href="https://github.com/shawalkhan1/AI-624-LLM-Compression-Project" target="_blank" rel="noopener">Source code</a> <span>Best Project Award</span></p>
 
           <section class="edge-clinic" aria-labelledby="edge-clinic-title" hidden>
@@ -1908,7 +1911,7 @@
     {id:"teaching",tags:"teaching teach ta assistant course courses mathematics for ai big data analytics applied probability calculus II calculus 2 award best", text:"I have been a Teaching Assistant in the LUMS Department of Computer Science for Mathematics for AI, Big Data Analytics, Applied Probability, and Calculus II. I received the Best TA Award for Mathematics for AI."},
     {id:"projects",tags:"projects portfolio compression offline edge devices connectivity pakistan global south llama synq campus simulation", text:"My featured projects are SYNQ, an interactive campus simulation, and a LLaMA-2 compression study for offline AI access. In the compression study, we measured how pruning and quantization affect storage, memory, CPU throughput, and language modeling quality to assess options for low-cost devices in communities with limited internet access."},
     {id:"stack",   tags:"skills stack tools languages python pytorch frameworks technologies use know", text:"My core stack is Python and PyTorch with the Hugging Face ecosystem, LangChain/LangGraph, Qdrant, ZenML, Docker, FastAPI, and AWS, plus SQL, MongoDB, and streaming tools for data."},
-    {id:"synq",    tags:"synq founder campus simulation generative agents generative ghosts human behavior societies population hci consent representation participatory design", text:"I founded SYNQ in July 2026. We are building an interactive campus simulation to study how individual behavior shapes social patterns in larger groups. We are exploring how people could control and correct agents that represent them. We plan to use interviews, co-design sessions, and task-based studies, and to compare simulated behavior with human observations."}
+    {id:"synq",    tags:"synq founder campus sandbox simulation generative agents generative ghosts human behavior societies population hci consent representation participatory design", text:"I founded SYNQ in July 2026. We are building a campus sandbox for testing how AI agents behave around one another. We plan to vary events and group composition, compare agent and human responses to similar scenarios, and study what controls people need over agents that represent them."}
   ];
 
   var STOP = {the:1,a:1,an:1,is:1,are:1,do:1,you:1,your:1,me:1,my:1,of:1,to:1,
