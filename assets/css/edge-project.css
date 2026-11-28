@@ -1,31 +1,91 @@
 /* Compression results in the portfolio's editorial style. */
+.edge-clinic {
+  --clinic-ink: #163a33;
+  --clinic-soft: #3e5d55;
+  --clinic-rule: #afccc0;
+  --clinic-accent: #176555;
+  margin: 1rem 0;
+  overflow: visible;
+  border: 1px solid var(--clinic-rule);
+  border-radius: .85rem;
+  background: #f6faf8;
+  color: var(--clinic-ink);
+  font-family: var(--sans);
+}
+.edge-clinic-header {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  padding: .85rem clamp(.7rem, 2.5vw, 1.15rem);
+  border-bottom: 1px solid var(--clinic-rule);
+  border-radius: .8rem .8rem 0 0;
+  background: #e5f2eb;
+}
+.edge-clinic-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: .55rem;
+  color: #fff;
+  background: var(--clinic-accent);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+.edge-clinic h4, .edge-comparison h4 { margin: 0; font: 600 1rem/1.35 var(--sans); }
+.edge-clinic p { margin: 0; color: var(--clinic-soft); font: .8rem/1.5 var(--sans); }
+.edge-clinic-layout { display: grid; grid-template-columns: minmax(0, 1fr); }
+.edge-clinic-controls, .edge-clinic-guide { padding: .7rem clamp(.7rem, 2.5vw, 1.15rem); }
+.edge-clinic-controls { border-bottom: 1px solid var(--clinic-rule); }
+.edge-connection {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  font: 600 .83rem/1.4 var(--sans);
+  cursor: pointer;
+}
+.edge-connection input { width: 1.1rem; height: 1.1rem; margin: 0; accent-color: var(--clinic-accent); }
+.edge-clinic .edge-picker { display: block; font: 600 .76rem/1.4 var(--sans); margin: .2rem 0; }
+.edge-clinic select, .edge-questions button {
+  min-height: 44px;
+  padding: .4rem .55rem;
+  border: 1px solid var(--clinic-accent);
+  border-radius: .4rem;
+  color: var(--clinic-ink);
+  background: #fff;
+  font: 500 .77rem/1.35 var(--sans);
+  cursor: pointer;
+}
+.edge-clinic select { width: 100%; }
+.edge-clinic :focus-visible { outline: 2px solid #07544f; outline-offset: 3px; }
+.edge-clinic #edge-budget { margin-top: .3rem; }
+.edge-questions { display: flex; flex-wrap: wrap; gap: .35rem; margin: 0 0 .55rem; }
+.edge-questions button:hover { background: #e5f2eb; }
+.edge-questions button[aria-pressed="true"] { background: var(--clinic-accent); color: #fff; }
+.edge-clinic-response {
+  border-inline-start: 3px solid var(--clinic-accent);
+  border-radius: .22rem;
+  padding: .55rem .7rem;
+  background: #eaf5ee;
+}
+.edge-clinic-response.edge-clinic-unavailable { border-color: #96571b; background: #fff3e3; }
+.edge-clinic-response .edge-clinic-route { color: var(--clinic-ink); font-weight: 600; }
+.edge-clinic-response .edge-clinic-answer { margin-block: .26rem; color: var(--clinic-ink); font-size: .93rem; }
+.edge-clinic .edge-clinic-note { padding: .45rem clamp(.7rem, 2.5vw, 1.15rem); border-top: 1px solid var(--clinic-rule); font-size: .74rem; }
+@media (min-width: 700px) {
+  .edge-clinic-layout { grid-template-columns: minmax(0, .8fr) minmax(0, 1.65fr); }
+  .edge-clinic-controls { border-bottom: 0; border-inline-end: 1px solid var(--clinic-rule); }
+}
 .edge-comparison {
-  margin: 1rem 0 .45rem;
+  margin: .75rem 0 .45rem;
   padding: .75rem clamp(.6rem, 2.5vw, 1.15rem);
   border-block: 1px solid var(--rule-strong);
   background: var(--paper);
   font-family: var(--sans);
 }
-.edge-comparison-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: .3rem .85rem;
-  margin-bottom: .55rem;
-}
-.edge-comparison-head h4 { margin: 0; color: var(--ink); font: 600 1rem/1.35 var(--sans); }
-.edge-picker { font-size: .77rem; color: var(--soft); }
-.edge-picker select {
-  margin-inline-start: .25rem;
-  padding: .22rem .35rem;
-  border: 1px solid var(--rule-strong);
-  border-radius: .25rem;
-  color: var(--ink);
-  background: var(--card);
-  font: inherit;
-  cursor: pointer;
-}
+.edge-comparison h4 { margin-bottom: .55rem; color: var(--ink); }
 .edge-size-row {
   display: grid;
   grid-template-columns: 4.25rem minmax(0, 1fr) 4.25rem;

@@ -286,22 +286,49 @@
       <article class="project-entry" id="llm-compression" aria-labelledby="edge-title">
         <h3 id="edge-title">LLaMA-2 compression for offline AI</h3>
         <div class="project-content">
-          <p>What would it take to run a language model on affordable hardware when the internet drops? We compressed LLaMA-2 7B to explore how communities with unreliable connectivity in Pakistan and the Global South could use AI offline.</p>
+          <p>Could a clinic guide still help someone find their way when the internet drops? We compressed LLaMA-2 7B to study what it would take to run AI on affordable devices in communities with unreliable connectivity in Pakistan and the Global South.</p>
           <p class="project-links"><a href="assets/reports/llm-compression-report.pdf">Technical report</a> <a href="https://github.com/shawalkhan1/AI-624-LLM-Compression-Project" target="_blank" rel="noopener">Source code</a> <span>Best Project Award</span></p>
 
-          <figure class="edge-comparison" aria-labelledby="edge-results-title">
-            <div class="edge-comparison-head">
-              <h4 id="edge-results-title">How much smaller?</h4>
-              <label class="edge-picker" hidden>Compare FP16 with
-                <select id="edge-config" aria-controls="edge-results">
+          <section class="edge-clinic" aria-labelledby="edge-clinic-title" hidden>
+            <header class="edge-clinic-header">
+              <div class="edge-clinic-mark" aria-hidden="true">+</div>
+              <div>
+                <h4 id="edge-clinic-title">Clinic access guide</h4>
+                <p>Try a sample question, then switch off the internet.</p>
+              </div>
+            </header>
+            <div class="edge-clinic-layout">
+              <div class="edge-clinic-controls">
+                <label class="edge-connection"><input id="edge-offline" type="checkbox"> Simulate no internet</label>
+                <label class="edge-picker" for="edge-config">On-device model</label>
+                <select id="edge-config" aria-describedby="edge-budget">
+                  <option value="0">FP16 (full precision)</option>
                   <option value="1">Pruned (30%)</option>
                   <option value="2">Q8_0 (8-bit)</option>
                   <option value="3" selected>Q4_K_M (4-bit)</option>
                   <option value="4">Q2_K (2-bit)</option>
                 </select>
-              </label>
+                <p id="edge-budget">Sample device: 4 GB available for the model.</p>
+              </div>
+              <div class="edge-clinic-guide">
+                <div class="edge-questions" role="group" aria-label="Sample clinic questions">
+                  <button type="button" data-topic="hours" aria-pressed="true" aria-controls="edge-clinic-response">Opening hours</button>
+                  <button type="button" data-topic="arrival" aria-pressed="false" aria-controls="edge-clinic-response">Where to check in</button>
+                  <button type="button" data-topic="access" aria-pressed="false" aria-controls="edge-clinic-response">Step-free entrance</button>
+                </div>
+                <div class="edge-clinic-response" id="edge-clinic-response" role="status" aria-atomic="true">
+                  <p class="edge-clinic-route" id="edge-route">Online · Cloud guide</p>
+                  <p class="edge-clinic-answer" id="edge-answer">The sample clinic is open Monday to Friday, 9 am to 4 pm.</p>
+                  <p class="edge-clinic-context" id="edge-context">The guide is available over the internet.</p>
+                </div>
+              </div>
             </div>
-            <div id="edge-results" aria-live="polite" aria-atomic="true">
+            <p class="edge-clinic-note">Simulation with a fictional clinic and sample replies. Model memory comes from the CPU benchmark below.</p>
+          </section>
+
+          <figure class="edge-comparison" aria-labelledby="edge-results-title">
+            <h4 id="edge-results-title">What fits on the device?</h4>
+            <div id="edge-results">
               <div class="edge-size-row">
                 <span>FP16</span>
                 <span class="edge-size-track" aria-hidden="true"><span class="edge-size-fill edge-size-baseline"></span></span>
