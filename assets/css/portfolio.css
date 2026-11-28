@@ -148,15 +148,9 @@ img { max-width: 100%; }
 .section-band h2::after { margin-top: 2rem; }
 .section-body { padding-top: 60px; padding-bottom: 30px; }
 .section-body > :last-child { margin-bottom: 0; }
-#research .section-body, #contact .section-body { color: var(--faint); }
-#contact a, .site-footer a { overflow-wrap: anywhere; }
+#research .section-body { color: var(--faint); }
+.site-footer a { overflow-wrap: anywhere; }
 
-.papers { padding-inline: max(15px, 5%); }
-.paper-list { border-left: 3px solid var(--accent-soft); padding: .65rem 0 .65rem 1.25rem; color: var(--faint); }
-.paper + .paper { margin-top: 1.6rem; }
-.paper h3 { margin: 0; font-size: 1.1rem; line-height: 1.45; color: var(--ink); }
-.paper p { margin: 0 0 .45rem; }
-.paper p:last-child { margin-bottom: 0; }
 
 .entry + .entry { margin-top: 1.75rem; }
 .entry-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .25rem 1rem; }
