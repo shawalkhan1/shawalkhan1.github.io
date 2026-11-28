@@ -291,12 +291,12 @@
         <h3 id="edge-title">LLaMA-2 compression for offline AI</h3>
         <div class="project-content">
           <ul class="edge-abstract" aria-label="Project abstract">
-            <li><strong>Context and objective.</strong> Limited access to clinicians and reliable internet constrains access to maternal health information in remote communities in Pakistan and elsewhere in the Global South. Using Awaaz-e-Sehat as a motivating case, we investigated whether model compression could make offline inference feasible on low-cost edge hardware such as a Raspberry Pi.</li>
-            <li><strong>Methods.</strong> We applied structured pruning, LoRA fine-tuning, and quantization to LLaMA-2 7B and modified llama.cpp to support layers with unequal dimensions after pruning. We benchmarked model size, peak memory, CPU throughput, and WikiText-2 perplexity against an FP16 baseline.</li>
+            <li><strong>Context and objective.</strong> Limited access to clinicians and reliable internet can restrict access to maternal health information in remote communities in Pakistan and elsewhere in the Global South. Using Awaaz-e-Sehat as a motivating case, we investigated whether a compressed language model could run offline on affordable edge hardware.</li>
+            <li><strong>Methods.</strong> We applied structured pruning, LoRA fine-tuning, and quantization to LLaMA-2 7B, adapted llama.cpp to support layers with unequal dimensions after pruning, and deployed the compressed model on a Raspberry Pi. We compared model size, peak memory, CPU throughput, and WikiText-2 perplexity with an FP16 baseline.</li>
             <li><strong>Results.</strong> The 4-bit configuration reduced model size from <strong>25.10 GB to 3.41 GB</strong> and peak memory from <strong>14.99 GB to 3.75 GB</strong>. CPU throughput decreased from 36.8 to 31.9 tokens per second, and perplexity increased from 7.18 to 8.52.</li>
-            <li><strong>Implications.</strong> The lower memory footprint supports further investigation of offline inference on affordable devices. The clinic guide illustrates a potential use case. Raspberry Pi performance and the quality of maternal health information in local languages remain to be evaluated.</li>
           </ul>
-          <p class="project-links"><a href="assets/reports/llm-compression-report.pdf">Technical report</a> <a href="https://github.com/shawalkhan1/AI-624-LLM-Compression-Project" target="_blank" rel="noopener">Source code</a> <span>Best Project Award</span></p>
+          <p class="edge-award-line"><span class="edge-award"><span aria-hidden="true">★</span> <strong>Best Project Award</strong> <span>AI on Edge Devices</span></span></p>
+          <p class="project-links"><a href="assets/reports/llm-compression-report.pdf">Technical report</a> <a href="https://github.com/shawalkhan1/AI-624-LLM-Compression-Project" target="_blank" rel="noopener">Source code</a></p>
 
           <section class="edge-clinic" aria-labelledby="edge-clinic-title" hidden>
             <header class="edge-clinic-header">
@@ -360,7 +360,7 @@
           <details class="project-details edge-benchmarks">
             <summary>Methods &amp; full results</summary>
             <div class="project-detail-body">
-              <p>We combined structured pruning, LoRA fine-tuning, and quantization, then adapted llama.cpp to handle uneven layer dimensions. The report leaves the CPU model unspecified. Performance on low-cost devices and quality on local-language tasks remain open questions.</p>
+              <p>We deployed the compressed model on a Raspberry Pi using llama.cpp. The table reproduces the CPU benchmark from the project report, which does not identify the CPU used for those measurements.</p>
               <div class="edge-table-wrap" role="region" aria-label="Compression benchmark table, horizontally scrollable on small screens" tabindex="0">
                 <table class="edge-table">
                   <caption>LLaMA-2-7B · Project report, Table 1. Lower perplexity, memory, and size are better; higher throughput is better.</caption>

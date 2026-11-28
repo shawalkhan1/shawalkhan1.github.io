@@ -16,8 +16,22 @@
 }
 .edge-abstract li:nth-child(2) { --abstract-accent: #215784; background: #eff5fb; }
 .edge-abstract li:nth-child(3) { --abstract-accent: #80501c; background: #fbf5ea; }
-.edge-abstract li:nth-child(4) { --abstract-accent: #644879; background: #f6f0fa; }
 .edge-abstract li::marker, .edge-abstract li > strong:first-child { color: var(--abstract-accent); }
+.project-content > .edge-award-line { margin-block: .7rem .45rem; }
+.edge-award {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .15rem .45rem;
+  padding: .35rem .7rem;
+  border: 1px solid #cb8d12;
+  border-radius: .45rem;
+  background: linear-gradient(120deg, #fff2a9, #ffd052);
+  color: #513400;
+  box-shadow: 0 2px 5px #93610024;
+  font: 500 .8rem/1.4 var(--sans);
+}
+.edge-award [aria-hidden] { color: #794c00; }
 .edge-clinic {
   --clinic-ink: #163a33;
   --clinic-soft: #3e5d55;
