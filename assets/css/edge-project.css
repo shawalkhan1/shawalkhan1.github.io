@@ -1,4 +1,23 @@
 /* Compression results in the portfolio's editorial style. */
+.edge-abstract {
+  display: grid;
+  gap: .35rem;
+  margin: .15rem 0 .8rem;
+  padding: 0;
+  list-style-position: inside;
+}
+.edge-abstract li {
+  --abstract-accent: #1b6455;
+  background: #eef7f3;
+  border-inline-start: 3px solid var(--abstract-accent);
+  border-radius: .3rem;
+  padding: .5rem .7rem;
+  line-height: 1.55;
+}
+.edge-abstract li:nth-child(2) { --abstract-accent: #215784; background: #eff5fb; }
+.edge-abstract li:nth-child(3) { --abstract-accent: #80501c; background: #fbf5ea; }
+.edge-abstract li:nth-child(4) { --abstract-accent: #644879; background: #f6f0fa; }
+.edge-abstract li::marker, .edge-abstract li > strong:first-child { color: var(--abstract-accent); }
 .edge-clinic {
   --clinic-ink: #163a33;
   --clinic-soft: #3e5d55;
