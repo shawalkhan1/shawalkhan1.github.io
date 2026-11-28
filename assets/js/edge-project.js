@@ -46,7 +46,7 @@
       'The reference run: ' + fixed(base.size, 'size') + ' GB on disk and ' + fixed(base.memory, 'memory') + ' GB peak memory. It has the lowest perplexity in this table, at ' + fixed(base.ppl, 'ppl') + '.',
       'The fastest configuration in this table: ' + (d.speed / base.speed).toFixed(2) + '× baseline throughput. Pruning alone still leaves a ' + fixed(d.size, 'size') + ' GB artifact, with perplexity at ' + fixed(d.ppl, 'ppl') + '.',
       'A smaller artifact does not guarantee faster inference. Q8_0 uses ' + fixed(d.memory, 'memory') + ' GB peak memory, but records ' + fixed(d.speed, 'speed') + ' tok/s versus ' + fixed(base.speed, 'speed') + ' for FP16.',
-      'A smaller footprint, with a speed tradeoff: ' + reduction(d.size, base.size) + '% less storage and ' + reduction(d.memory, base.memory) + '% less peak memory, but ' + reduction(d.speed, base.speed) + '% lower throughput than FP16. Perplexity rises from ' + fixed(base.ppl, 'ppl') + ' to ' + fixed(d.ppl, 'ppl') + '.',
+      'A large reduction in storage and memory, with slower CPU inference and higher perplexity.',
       'The smallest artifact in this table: ' + fixed(d.size, 'size') + ' GB, with ' + fixed(d.memory, 'memory') + ' GB peak memory. That comes with the highest perplexity, ' + fixed(d.ppl, 'ppl') + ' versus ' + fixed(base.ppl, 'ppl') + ' for FP16.'
     ];
     root.querySelector('#edge-config-title').textContent = d.name;

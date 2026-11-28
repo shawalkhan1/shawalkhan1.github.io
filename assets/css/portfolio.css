@@ -181,12 +181,16 @@ img { max-width: 100%; }
   font-size: 1.16rem;
   line-height: 1.35;
 }
-.project-entry > p {
+.project-content {
+  margin-inline-start: clamp(.5rem, 2vw, 1.25rem);
+  padding-top: .15rem;
+}
+.project-content > p {
   margin: 0 0 .35rem;
   font-size: 1rem;
   line-height: 1.55;
 }
-.project-entry > p:last-child { margin-bottom: 0; }
+.project-content > p:last-child { margin-bottom: 0; }
 .project-entry strong { font-weight: 600; }
 .project-links {
   display: flex;
