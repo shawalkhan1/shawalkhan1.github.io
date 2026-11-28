@@ -26,7 +26,9 @@
 <link rel="stylesheet" href="assets/css/portfolio.css">
 <link rel="stylesheet" href="assets/css/portfolio-components.css">
 <link rel="stylesheet" href="assets/css/edge-project.css">
+<link rel="stylesheet" href="assets/css/twin-project.css">
 <script src="assets/js/edge-project.js" defer></script>
+<script src="assets/js/twin-project.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -286,71 +288,57 @@
       <article class="project-entry" id="llm-twin" aria-labelledby="twin-title">
         <h3 id="twin-title">LLM Twin</h3>
         <div class="project-content">
-          <p>A writing assistant needs to adapt to a person's voice and keep up as their writing changes. I built a pipeline that combines retrieval from a personal corpus, model fine-tuning, and monitoring for drift.</p>
-          <p><strong>Why it matters</strong> The pipeline provides a way to study how retrieval and fine-tuning affect personalization as the source material changes. It also raises questions about how people can control when and how tools represent their voice.</p>
-          <details class="project-details twin-demo" open>
-            <summary>Interactive pipeline</summary>
+          <p>LLM Twin is a personalized writing assistant for drafting LinkedIn posts from a brief. The handbook's prototype learns an author's style from their published work and retrieves relevant material as it drafts. The proposed workflow lets an author bring a topic or a new reference, such as a paper, and review the resulting draft before publishing.</p>
+          <p><strong>Research question.</strong> Can a smaller, fine-tuned model write in an author's voice while staying accurate on topics that call for fresh evidence? The handbook tests style and factual accuracy separately. The system also retrieves relevant material at draft time, so new source material can inform a draft without waiting for a new model checkpoint.</p>
+          <details class="project-details twin-demo" id="twin-demo" open>
+            <summary>Interactive writing pipeline</summary>
             <div class="project-detail-body">
-              <div class="twin-rig" id="twin-rig">
-                <div class="twin-rail" role="group" aria-label="Pipeline stages">
-                  <div class="twin-wire" aria-hidden="true"><span class="packet"></span><span class="packet b"></span></div>
-
-                  <button type="button" class="twin-stage" aria-expanded="true" id="twin-btn-0" aria-controls="twin-panel-0">
-                    <span class="twin-dot"><span class="twin-num">01</span>
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg>
-                    </span>
-                    <span class="twin-label">Data</span><span class="twin-sub">ETL · CDC</span>
-                  </button>
-
-                  <button type="button" class="twin-stage" aria-expanded="false" id="twin-btn-1" aria-controls="twin-panel-1">
-                    <span class="twin-dot"><span class="twin-num">02</span>
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-                    </span>
-                    <span class="twin-label">Feature</span><span class="twin-sub">RAG · Qdrant</span>
-                  </button>
-
-                  <button type="button" class="twin-stage" aria-expanded="false" id="twin-btn-2" aria-controls="twin-panel-2">
-                    <span class="twin-dot"><span class="twin-num">03</span>
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg>
-                    </span>
-                    <span class="twin-label">Training</span><span class="twin-sub">QLoRA · DPO</span>
-                  </button>
-
-                  <button type="button" class="twin-stage" aria-expanded="false" id="twin-btn-3" aria-controls="twin-panel-3">
-                    <span class="twin-dot"><span class="twin-num">04</span>
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m13 2-9 12h7l-2 8 9-12h-7l2-8Z"/></svg>
-                    </span>
-                    <span class="twin-label">Inference</span><span class="twin-sub">vLLM · SageMaker</span>
-                  </button>
-
-                  <button type="button" class="twin-stage" aria-expanded="false" id="twin-btn-4" aria-controls="twin-panel-4">
-                    <span class="twin-dot"><span class="twin-num">05</span>
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v4h-4"/></svg>
-                    </span>
-                    <span class="twin-label">MLOps</span><span class="twin-sub">ZenML · CI/CD</span>
-                  </button>
-                </div>
-
-                <div class="twin-detail-wrap">
-                  <div class="twin-detail show" id="twin-panel-0" role="region" aria-labelledby="twin-btn-0">
-                    <b>Data.</b> A multi-source ETL crawler pulls every digital trace (GitHub, Medium, personal sites) into a MongoDB warehouse. A Change-Data-Capture layer and a Bytewax streaming pipeline keep the twin's memory continuously fresh.
-                  </div>
-                  <div class="twin-detail" id="twin-panel-1" role="region" aria-labelledby="twin-btn-1">
-                    <b>Feature.</b> Text is cleaned, chunked, and embedded into a Qdrant vector database. The RAG layer uses query expansion, self-querying metadata filters, hybrid search, and a cross-encoder reranker.
-                  </div>
-                  <div class="twin-detail" id="twin-panel-2" role="region" aria-labelledby="twin-btn-2">
-                    <b>Training.</b> Llama 3.1 8B fine-tuned with QLoRA/LoRA (TRL + Unsloth) on an instruction dataset, then aligned with DPO/RLHF. Runs are tracked and evaluated with LLM-as-a-judge and RAGAS in Comet ML.
-                  </div>
-                  <div class="twin-detail" id="twin-panel-3" role="region" aria-labelledby="twin-btn-3">
-                    <b>Inference.</b> Served as a real-time AWS SageMaker endpoint behind a FastAPI microservice with a LangGraph agentic-RAG brain. Optimized with quantization (GPTQ/AWQ/GGUF), speculative decoding, Flash Attention, KV-cache, and continuous batching; benchmarked across vLLM, TGI, and TensorRT-LLM.
-                  </div>
-                  <div class="twin-detail" id="twin-panel-4" role="region" aria-labelledby="twin-btn-4">
-                    <b>MLOps.</b> Built on the Feature/Training/Inference (FTI) pattern, orchestrated by ZenML into deployable microservices, with CI/CD/CT via GitHub Actions, Opik observability, and drift detection that triggers automatic retraining.
+              <div class="twin-lab">
+                <div class="twin-toolbar">
+                  <label for="twin-brief">Writing brief
+                    <select id="twin-brief" disabled>
+                      <option value="edge">Explain offline AI</option>
+                      <option value="eval">Explain regression testing</option>
+                    </select>
+                  </label>
+                  <div class="twin-actions" role="group" aria-label="Playback controls">
+                    <button class="twin-run" type="button" id="twin-run" disabled>Run walkthrough</button>
+                    <button type="button" id="twin-next" disabled>Next step</button>
                   </div>
                 </div>
+                <div class="twin-workspace">
+                  <div class="twin-map" role="group" aria-label="Pipeline stages">
+                    <button class="twin-node" type="button" data-twin-stage="0" aria-pressed="true" aria-controls="twin-artifact" disabled><span>Collect</span><small>MongoDB</small></button>
+                    <button class="twin-node" type="button" data-twin-stage="1" aria-pressed="false" aria-controls="twin-artifact" disabled><span>Prepare</span><small>Qdrant</small></button>
+                    <button class="twin-node" type="button" data-twin-stage="2" aria-pressed="false" aria-controls="twin-artifact" disabled><span>Train</span><small>SFT + DPO</small></button>
+                    <button class="twin-node" type="button" data-twin-stage="3" aria-pressed="false" aria-controls="twin-artifact" disabled><span>Evaluate</span><small>Style / accuracy</small></button>
+                    <button class="twin-node" type="button" data-twin-stage="4" aria-pressed="false" aria-controls="twin-artifact" disabled><span>Draft</span><small>RAG + TwinLlama</small></button>
+                    <button class="twin-node" type="button" data-twin-stage="5" aria-pressed="false" aria-controls="twin-artifact" disabled><span>Monitor</span><small>Opik</small></button>
+                  </div>
+                  <div class="twin-artifact" id="twin-artifact" aria-live="polite" aria-atomic="true">
+                    <p class="twin-artifact-label" id="twin-artifact-label">Example corpus</p>
+                    <h4 id="twin-artifact-title">Start with the author's writing</h4>
+                    <p id="twin-artifact-copy">Collect and categorize the author's articles, posts, and code in MongoDB.</p>
+                    <div id="twin-artifact-body"></div>
+                  </div>
+                </div>
+                <p class="twin-demo-note">Browser walkthrough with sample briefs and prewritten drafts. Evaluation scores come from the handbook.</p>
               </div>
             </div>
           </details>
+          <details class="project-details twin-method">
+            <summary>Handbook implementation and evaluation</summary>
+            <div class="project-detail-body">
+              <ul>
+                <li><strong>Collect and prepare the corpus (Ch. 3–4).</strong> Crawl author-supplied LinkedIn, Medium, Substack, and GitHub links into MongoDB as posts, articles, or code. A batch job applies type-specific cleaning and keeps two snapshots in Qdrant, with cleaned text for building training datasets and chunked embeddings for retrieval.</li>
+                <li><strong>Train and align TwinLlama (Ch. 5–6).</strong> Turn writing samples into instruction and response examples and fine-tune Llama 3.1 8B with Unsloth and TRL using LoRA or QLoRA. Use preferred and rejected response pairs for Direct Preference Optimization (DPO), track experiments with Comet ML, and publish the supervised and DPO checkpoints via Hugging Face.</li>
+                <li><strong>Evaluate the writing (Ch. 7–8).</strong> The authors used vLLM to generate answers for 334 held-out prompts and GPT-4o-mini to judge style and accuracy against Llama 3.1 8B Instruct. DPO led on style (2.12 vs. 1.86), while the baseline led on accuracy (2.62 vs. 2.46). The separate inference chapter explains trade-offs in memory, latency, and throughput through techniques including KV caching, continuous batching, and quantization.</li>
+                <li><strong>Retrieve evidence and serve drafts (Ch. 9–10).</strong> Expand the query, derive metadata filters, search Qdrant, and rerank the retrieved chunks with a cross-encoder. A FastAPI service assembles the prompt and calls the fine-tuned model on an AWS SageMaker endpoint.</li>
+                <li><strong>Operate the pipeline (Ch. 11).</strong> ZenML chains the collection, feature, dataset, training, and deployment steps with versioned artifacts. GitHub Actions handles CI/CD, the documented training workflow starts manually, and Opik traces prompts, retrieved context, model output, token counts, and timing.</li>
+              </ul>
+            </div>
+          </details>
+          <p class="project-links"><a href="https://github.com/PacktPublishing/LLM-Engineers-Handbook">Handbook reference implementation by Paul Iusztin and Maxime Labonne</a> <a href="https://huggingface.co/mlabonne/TwinLlama-3.1-8B-DPO">Published DPO model</a></p>
         </div>
       </article>
 
@@ -458,6 +446,9 @@
     </div>
     <div class="container section-body">
       <div class="honor-grid">
+        <div class="honor">
+          <b>Dean’s Honor List</b><span>LUMS, 2025.</span>
+        </div>
         <div class="honor">
           <b>Top 5% of Batch</b><span>ECE Department, COMSATS — first year.</span>
         </div>
@@ -1967,41 +1958,6 @@
     }
   })();
 
-  /* ---------- LLM Twin pipeline accordion (one open at a time) ---------- */
-  var twinStages = Array.prototype.slice.call(document.querySelectorAll(".twin-stage"));
-  var twinDetails = Array.prototype.slice.call(document.querySelectorAll(".twin-detail"));
-  var twinRig = document.getElementById("twin-rig");
-  function closeAllTwin(except){
-    twinStages.forEach(function(btn){
-      if(btn === except) return;
-      btn.setAttribute("aria-expanded","false");
-    });
-    twinDetails.forEach(function(d){ d.classList.remove("show"); });
-  }
-  twinStages.forEach(function(btn, index){
-    btn.addEventListener("keydown", function(event){
-      var offset = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
-      if(!offset) return;
-      event.preventDefault();
-      var next = twinStages[(index + offset + twinStages.length) % twinStages.length];
-      next.focus();
-      next.click();
-    });
-    btn.addEventListener("click", function(){
-      var open = btn.getAttribute("aria-expanded") === "true";
-      if(open) return;
-      closeAllTwin(btn);
-      var panel = document.getElementById(btn.getAttribute("aria-controls"));
-      btn.setAttribute("aria-expanded","true");
-      if(panel) panel.classList.add("show");
-      if(twinRig && !reduceMotion){
-        twinRig.classList.remove("shine");
-        void twinRig.offsetWidth;
-        twinRig.classList.add("shine");
-      }
-    });
-  });
-
   /* ---------- Ask Me Anything: in-browser RAG ---------- */
   var CORPUS = [
     {id:"interests", tags:"research interests generative AI human interaction high-stakes evaluation values needs cultural contexts safety underserved communities behavior simulation individual population validation", text:"I study how people use generative AI in high-stakes settings and how human perspectives can guide AI evaluation and development. I want AI to understand diverse values, needs, and cultural contexts and respond safely, especially for underserved communities. I also study how to build realistic, diverse, and scalable simulations of individual behavior and population interactions, validate them, and integrate them safely into real-world pipelines."},
@@ -2016,7 +1972,7 @@
     {id:"fairness",tags:"fairness bias equity auditing rcr rcer triage roman urdu code-mixed demographic intersectional safety", text:"I audit the clinical fairness of frontier LLMs using perturbation benchmarks across Roman Urdu, code-mixed language, and intersectional demographics, and developed metrics like Reduced Care Rate, Reduced Care Error Rate, and Triage Threshold Shift."},
     {id:"edu",     tags:"education degree study masters ms ai lums comsats electrical engineering background", text:"I hold an M.S. in Artificial Intelligence from LUMS and a B.S. in Electrical Engineering from COMSATS University Islamabad."},
     {id:"teaching",tags:"teaching teach ta assistant course courses mathematics for ai big data analytics applied probability calculus II calculus 2 award best", text:"I have been a Teaching Assistant in the LUMS Department of Computer Science for Mathematics for AI, Big Data Analytics, Applied Probability, and Calculus II. I received the Best TA Award for Mathematics for AI."},
-    {id:"projects",tags:"projects portfolio compression offline edge devices connectivity pakistan global south llama twin synq campus simulation", text:"My featured projects include a LLaMA-2 compression study for offline AI access, LLM Twin for personalized writing, and SYNQ, a prototype with an interactive campus simulation. In the compression study, we measured how pruning and quantization affect storage, memory, CPU throughput, and language modeling quality to assess options for low-cost devices in communities with limited internet access."},
+    {id:"projects",tags:"projects portfolio compression offline edge devices connectivity pakistan global south llama twin synq campus simulation", text:"My featured projects include a LLaMA-2 compression study for offline AI access, an interactive LLM Twin walkthrough based on the handbook's personalized LinkedIn drafting pipeline, and SYNQ, a prototype with an interactive campus simulation. In the compression study, we measured how pruning and quantization affect storage, memory, CPU throughput, and language modeling quality to assess options for low-cost devices in communities with limited internet access."},
     {id:"stack",   tags:"skills stack tools languages python pytorch frameworks technologies use know", text:"My core stack is Python and PyTorch with the Hugging Face ecosystem, LangChain/LangGraph, Qdrant, ZenML, Docker, FastAPI, and AWS, plus SQL, MongoDB, and streaming tools for data."},
     {id:"synq",    tags:"synq founder campus simulation generative agents human behavior societies population social interactions joon sung park simile", text:"I founded SYNQ in July 2026. We built an interactive campus simulation where agents follow routines, talk to each other, and respond to events. Our research asks whether agent simulations can capture individual behavior and the social patterns that emerge in larger, more diverse populations, and how to validate those patterns against human observations."}
   ];
