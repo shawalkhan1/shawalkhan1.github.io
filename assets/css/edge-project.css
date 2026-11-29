@@ -159,11 +159,10 @@
 }
 
 .edge-study > p { max-width: 76ch; }
-.edge-study h4 { margin: 1.4rem 0 .35rem; font-size: 1.1rem; }
 .edge-study .edge-table { font-size: .9rem; }
 .edge-study .edge-table thead { border-block: 1px solid var(--ink); }
 .edge-study .edge-study-credit { margin-top: 1.25rem; color: var(--soft); }
 
-.edge-literature-figure { max-width: 42rem; margin: 1rem 0 1.5rem; }
-.edge-literature-figure img { display: block; width: 100%; height: auto; }
-.edge-literature-figure figcaption { margin-top: .5rem; font-size: .9rem; color: var(--soft); }
+.edge-pipeline-figure { max-width: 50rem; margin: 1rem 0 1.5rem; }
+.edge-pipeline-figure img { display: block; width: 100%; height: auto; }
+.edge-pipeline-figure figcaption { margin-top: .5rem; font-size: .9rem; color: var(--soft); }
