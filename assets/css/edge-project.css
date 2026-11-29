@@ -157,3 +157,9 @@
 @media (prefers-reduced-motion: reduce) {
   .edge-size-fill { transition: none; }
 }
+
+.edge-study > p { max-width: 76ch; }
+.edge-study h4 { margin: 1.4rem 0 .35rem; font-size: 1.1rem; }
+.edge-study .edge-table { font-size: .9rem; }
+.edge-study .edge-table thead { border-block: 1px solid var(--ink); }
+.edge-study .edge-study-credit { margin-top: 1.25rem; color: var(--soft); }
