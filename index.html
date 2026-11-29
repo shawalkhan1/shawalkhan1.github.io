@@ -286,10 +286,19 @@
       </article>
 
       <article class="project-entry" id="llm-compression" aria-labelledby="edge-title">
-        <h3 id="edge-title">Compressing LLaMA-2-7B for CPU inference</h3>
+        <h3 id="edge-title">Offline inference under a memory constraint: a study of LLaMA-2-7B</h3>
         <div class="project-content edge-study">
-          <p>Awaaz-e-Sehat, a maternal health information project in Pakistan, motivated a systems question. If a device must generate text offline, how much memory can compression save, and what does it cost in generation speed and predictive accuracy?</p>
-          <h4>Method</h4>
+          <p>When connectivity is intermittent, a cloud service can be least available to the people it was designed to reach. We encountered this problem with Awaaz-e-Sehat in Pakistan. It prompted a narrower systems question: how much of a language model&rsquo;s predictive performance can we retain if generation has to run locally with 4 GB available to the model?</p>
+          <h4>Where inference takes place</h4>
+          <p>Singh, Raskar and colleagues distinguish a model&rsquo;s capabilities from the distribution of the resources it uses. Their framework asks who holds the data, supplies computation and coordinates the participants. A single offline device addresses one part of that problem: once the weights are installed, its user can generate text during a network outage. Training, model updates and decisions about which languages the model supports can still be centralized. <a href="https://www.media.mit.edu/projects/decentralized-ai/overview/">MIT Decentralized AI project</a></p>
+          <figure class="edge-literature-figure">
+            <a href="https://dam-prod.media.mit.edu/x/2025/05/03/decentralized_ML_perspective-16.pdf#page=3"><img src="assets/reports/decentralized-ai-figure-2.png" loading="lazy" width="1054" height="748" alt="Diagram comparing AI capability and decentralization. Foundation models and distributed computing occupy different regions of the diagram."></a>
+            <figcaption>Singh et al., <cite>A Perspective on Decentralizing AI</cite>, Fig. 2. The two axes clarify why moving inference to a device is only one dimension of decentralization. <a href="https://dam-prod.media.mit.edu/x/2025/05/03/decentralized_ML_perspective-16.pdf#page=3">Original figure, p. 3</a>. For the wider coordination problem, see the authors&rsquo; <a href="https://dam-prod.media.mit.edu/x/2025/05/03/decentralized_ML_perspective-16.pdf#page=11">five building blocks of decentralized AI (Fig. 7)</a>.</figcaption>
+          </figure>
+          <h4>What counts as a viable device?</h4>
+          <p>The Global Edge AI Lab at LUMS evaluates model and device together. Its protocol subjects low-cost phones to memory pressure, heat, power interruptions and changing network conditions, then compares lab predictions with field pilots. This distinction matters for compression: a model may fit in memory and still respond too slowly after a handset heats up. Our benchmark measures the memory and throughput trade-off that precedes those tests. <a href="https://globaledgeailab.com/how-it-works.html">Global Edge AI Lab testing protocol</a></p>
+          <p>Xiao et al. showed why lower precision can work despite extreme values in some activation channels: their SmoothQuant transformation shifts part of the quantization burden into the weights. They evaluated 8-bit weights and activations. Whether progressively smaller GGUF configurations preserve enough predictive performance for offline use is an empirical question, which motivates our comparison below. <a href="https://proceedings.mlr.press/v202/xiao23c.html">Xiao et al., ICML 2023</a></p>
+          <h4>Experiment on LLaMA-2-7B</h4>
           <p>We compared an FP16 baseline with a model pruned by 30% and three quantized configurations. Pruning left transformer layers with different dimensions. To run the resulting model, we modified <code>llama.cpp</code> to read each layer&rsquo;s dimensions from its GGUF tensor metadata. The pipeline used LoRA fine-tuning after pruning and SmoothQuant to reduce activation outliers before quantization.</p>
           <h4>Results</h4>
           <p>Pruning alone yielded the highest CPU throughput (45.9 tokens/s) but still required 12.09 GB of peak memory. Under a 4 GB model-memory budget, two configurations qualified. Moving from Q4_K_M to Q2_K saved another 1.32 GB and increased throughput from 31.9 to 39.4 tokens/s, while WikiText-2 perplexity rose from 8.52 to 10.38. Of the two, Q4_K_M better preserved next-token prediction on this corpus.</p>
@@ -307,7 +316,7 @@
                 </table>
               </div>
           <h4>Scope of the evidence</h4>
-          <p>We ran the compressed model on a Raspberry Pi. The report leaves the benchmark CPU unspecified, so the throughput figures cannot establish generation speed on the Pi. WikiText-2 measures prediction on English text. Whether the model answers maternal health questions accurately in local languages remains an open question.</p>
+          <p>We ran the compressed model on a Raspberry Pi. The report leaves the benchmark CPU unspecified, so the throughput figures cannot establish generation speed on the Pi. WikiText-2 measures prediction on English text. Performance on local-language tasks, sustained throughput on low-cost phones and the effect on access during actual outages remain open questions.</p>
           <p class="edge-study-credit">Best Project Award &middot; AI on Edge Devices</p>
           <p class="project-links"><a href="assets/reports/llm-compression-report.pdf">Technical report</a> <a href="https://github.com/shawalkhan1/AI-624-LLM-Compression-Project" target="_blank" rel="noopener">Source code</a></p>
         </div>
