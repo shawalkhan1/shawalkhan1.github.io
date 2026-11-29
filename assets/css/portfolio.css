@@ -71,18 +71,7 @@ img { max-width: 100%; }
 .site-nav a { color: inherit; font-size: 1rem; }
 .site-nav a:hover { color: #ddd; }
 .site-nav :focus-visible { outline-color: #fff; }
-.site-name {
-  display: inline-flex;
-  align-items: center;
-  gap: clamp(.75rem, 3vw, 2.625rem);
-  font-weight: 700;
-}
-.site-name-logo {
-  display: block;
-  width: 64px;
-  height: auto;
-  filter: drop-shadow(0 0 4px rgb(255 255 255 / 42%));
-}
+.site-name { font-weight: 700; }
 .nav-links {
   display: flex;
   align-items: center;
